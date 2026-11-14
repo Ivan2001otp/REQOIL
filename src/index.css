@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------
+   REQOIL design tokens
+   --------------------------------------------------------------- */
+@theme {
+  --color-graphite: #282d31;
+  --color-ink: #171a1d;
+  --color-surface: #2e3439;
+  --color-silver: #d9dadc;
+  --color-muted: #858b90;
+  --color-line: #41474c;
+  --color-soft: #f3f3f0;
+  --color-signal: #ffc93c;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-display: clamp(2.6rem, 1.4rem + 5.2vw, 6rem);
+  --text-display--line-height: 1.02;
+  --text-heading: clamp(2rem, 1.3rem + 2.8vw, 3.6rem);
+  --text-heading--line-height: 1.08;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-graphite font-sans text-silver antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-soft;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-signal text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Fine engineering grid used behind the hero and section backgrounds */
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, rgb(65 71 76 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(65 71 76 / 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black 20%, transparent 75%);
+  }
+
+  .form-field {
+    @apply w-full rounded-xl border border-line bg-ink/60 px-4 py-3 text-base text-soft placeholder:text-muted/70
+      transition-colors duration-200 hover:border-muted focus:border-signal focus:outline-none;
+  }
+  .form-field[aria-invalid='true'] {
+    @apply border-red-400/80;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Process timeline: accent fill draws along the rail once visible */
+.process-rail-fill {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 2.2s var(--ease-out-soft) 0.2s;
+}
+@media (min-width: 80rem) {
+  .process-rail-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+.process-rail.is-visible .process-rail-fill {
+  transform: none;
+}
+
+.anim-dash {
+  stroke-dasharray: 4 6;
+  animation: dash-flow 2.4s linear infinite;
+}
+.anim-pulse {
+  animation: node-pulse 3.2s ease-in-out infinite;
+}
+.anim-wave {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: wave 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .anim-dash,
+  .anim-pulse,
+  .anim-wave {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
