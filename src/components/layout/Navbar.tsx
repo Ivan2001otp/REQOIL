@@ -7,7 +7,7 @@ import { ButtonLink } from '../ui/Button'
 import { Wordmark } from '../ui/Wordmark'
 import { Container } from './SectionWrapper'
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(1))
+const SECTION_IDS = NAV_ITEMS.map((item) => item.href.slice(2))
 
 export function Navbar() {
   const scrolled = useScrolled()
@@ -46,14 +46,14 @@ export function Navbar() {
         Skip to content
       </a>
       <Container className="flex h-16 items-center justify-between md:h-20">
-        <a href="#top" aria-label="REQOIL — back to top" onClick={() => setOpen(false)}>
+        <a href="/#top" aria-label="REQOIL — back to top" onClick={() => setOpen(false)}>
           <Wordmark />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
           <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
-              const isActive = active === item.href.slice(1)
+              const isActive = active === item.href.slice(2)
               return (
                 <li key={item.href}>
                   <a

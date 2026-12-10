@@ -3,11 +3,12 @@
  *
  * Delivery: Resend (https://resend.com) via its REST API. No SDK dependency.
  *
- * Required environment variables (set in Vercel → Project → Settings → Environment Variables):
+ * Required environment variable (Vercel → Project → Settings → Environment Variables,
+ * or .env.local for `npm run dev`):
  *   RESEND_API_KEY      Resend API key (server-side only — never prefix with VITE_)
- *   CONTACT_TO_EMAIL    Inbox that receives enquiries, e.g. hello@reqoil.com
- *   CONTACT_FROM_EMAIL  Verified sender on your Resend domain, e.g. "REQOIL Website <enquiries@reqoil.com>"
  * Optional:
+ *   CONTACT_TO_EMAIL    Overrides the inbox that receives enquiries (see DEFAULT_TO_EMAIL)
+ *   CONTACT_FROM_EMAIL  Sender on your verified Resend domain (see DEFAULT_FROM_EMAIL)
  *   ALLOWED_ORIGIN      e.g. https://reqoil.com — rejects cross-site posts when set
  *
  * If delivery is not configured the endpoint returns 503 and the form shows an
@@ -40,6 +41,10 @@ const BUDGETS = [
   '₹10,00,000+',
   'Not sure yet',
 ]
+
+const DEFAULT_TO_EMAIL = 'immanueldsouza2001@gmail.com'
+// Resend's shared test sender: delivers only to the email that owns the Resend account.
+const DEFAULT_FROM_EMAIL = 'REQOIL Website <onboarding@resend.dev>'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MIN_FILL_MS = 3000
@@ -122,9 +127,11 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, error: 'Please choose a valid budget range.' }, 422)
   }
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    console.error('[contact] Email delivery is not configured: set RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL.')
+  const { RESEND_API_KEY } = process.env
+  const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM_EMAIL
+  if (!RESEND_API_KEY) {
+    console.error('[contact] Email delivery is not configured: set RESEND_API_KEY.')
     return json({ ok: false, error: 'The enquiry form is not connected to an inbox yet.' }, 503)
   }
 
@@ -145,8 +152,8 @@ export async function POST(request: Request): Promise<Response> {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: CONTACT_FROM_EMAIL,
-        to: CONTACT_TO_EMAIL.split(',').map((s) => s.trim()),
+        from: fromEmail,
+        to: toEmail.split(',').map((s) => s.trim()),
         reply_to: enquiry.email,
         subject: `New enquiry: ${enquiry.projectType} — ${enquiry.name}`,
         text,

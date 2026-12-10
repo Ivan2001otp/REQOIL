@@ -34,7 +34,7 @@ export function Footer() {
           <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">Connect</p>
           <ul className="mt-5 space-y-3">
             <li>
-              <a href="#contact" className={linkClass}>
+              <a href="/#contact" className={linkClass}>
                 Contact
               </a>
             </li>

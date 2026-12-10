@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { CaseStudyPage } from './components/case-study/CaseStudyPage'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { About } from './components/sections/About'
@@ -12,23 +14,51 @@ import { Hero } from './components/sections/Hero'
 import { Process } from './components/sections/Process'
 import { SelectedWork } from './components/sections/SelectedWork'
 import { Services } from './components/sections/Services'
+import { findCaseStudy } from './lib/data'
+
+/**
+ * Minimal routing: "/" is the single-page site, "/work/<slug>" is a full case study.
+ * Links between them are ordinary page loads, so no router library is needed.
+ * (Vercel serves index.html for /work/* via vercel.json.)
+ */
+function currentCaseStudy() {
+  const match = /^\/work\/([\w-]+)\/?$/.exec(window.location.pathname)
+  return match ? findCaseStudy(match[1]) : undefined
+}
 
 export default function App() {
+  const caseStudy = currentCaseStudy()
+
   return (
     <>
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <About />
-        <Services />
-        <Process />
-        <SelectedWork />
-        <Audience />
-        {/* <Philosophy /> */}
-        <Faq />
-        <Contact />
+        {caseStudy ? <CaseStudyPage project={caseStudy} /> : <Home />}
       </main>
       <Footer />
+    </>
+  )
+}
+
+function Home() {
+  // Arriving from another page with a hash (e.g. "/#work"): the browser tries to scroll
+  // before React has rendered the section, so scroll once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
+
+  return (
+    <>
+      <Hero />
+      <About />
+      <Services />
+      <Process />
+      <SelectedWork />
+      <Audience />
+      {/* <Philosophy /> */}
+      <Faq />
+      <Contact />
     </>
   )
 }

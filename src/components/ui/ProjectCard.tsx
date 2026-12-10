@@ -1,4 +1,5 @@
 import type { Project } from '../../lib/types'
+import { Screenshot } from '../case-study/Screenshot'
 import { VoiceWave } from '../visuals/VoiceWave'
 import { ButtonLink } from './Button'
 import { TagList } from './Tag'
@@ -29,15 +30,20 @@ export function ProjectCard({ project }: { project: Project }) {
 
           <TagList items={project.tags} className="mt-8" />
 
-          <div className="mt-10 lg:mt-auto lg:pt-10">
-            <ButtonLink href="#contact" variant="secondary" arrow>
+          <div className="mt-10 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
+            {project.caseStudy && (
+              <ButtonLink href={`/work/${project.caseStudy.slug}`} arrow>
+                Read the Full Case Study
+              </ButtonLink>
+            )}
+            <ButtonLink href="#contact" variant="secondary" arrow={!project.caseStudy}>
               Discuss a Similar Project
             </ButtonLink>
           </div>
         </div>
 
         <div className="flex items-center border-t border-line bg-ink/40 p-6 sm:p-10 lg:col-span-6 lg:border-t-0 lg:border-l">
-          <VoiceWave />
+          {project.cover ? <Screenshot image={project.cover} showCaption={false} className="w-full" /> : <VoiceWave />}
         </div>
       </div>
 

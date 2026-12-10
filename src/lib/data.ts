@@ -13,6 +13,7 @@ import {
   Store,
   Workflow,
 } from 'lucide-react'
+import { OPSCORE_PROJECT } from '../content/case-studies/opscore'
 import type { Audience, BrandValue, Faq, NavItem, Principle, ProcessStage, Project, Service } from './types'
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/immanuel-d-souza-b32505210/'
@@ -23,11 +24,11 @@ const WHATSAPP_MESSAGE = "Hi REQOIL, I'd like to discuss a project."
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Work', href: '#work' },
-  { label: 'FAQs', href: '#faq' },
-  { label: 'About', href: '#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Work', href: '/#work' },
+  { label: 'FAQs', href: '/#faq' },
+  { label: 'About', href: '/#about' },
 ]
 
 /* ---------------------------------------------------------------- About */
@@ -220,8 +221,14 @@ export const PROJECTS: Project[] = [
         placeholder: 'Add verified results or practical improvements only. Leave out any figure that cannot be evidenced.',
       },
     ],
-  },
+  },  // Full case studies live in src/content/case-studies/ — one file per project.
+  OPSCORE_PROJECT,
 ]
+
+/** Projects that have a full case-study page at /work/<slug>. */
+export function findCaseStudy(slug: string) {
+  return PROJECTS.find((p) => p.caseStudy?.slug === slug)
+}
 
 /* ------------------------------------------------------------- Audience */
 

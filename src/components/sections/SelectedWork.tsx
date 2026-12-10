@@ -9,7 +9,7 @@ export function SelectedWork() {
       <SectionHeader
         id="work-title"
         label="04 / SELECTED WORK"
-        title="Case Study."
+        title="Case Studies."
         intro="Practical solutions to the real world problems of our clients."
       />
 

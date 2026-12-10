@@ -22,8 +22,7 @@ Other scripts:
 | `npm run preview` | Serves the production build locally           |
 | `npm run lint`    | Lints with oxlint                             |
 
-> `npm run dev` does not run the `/api` function, so submitting the form locally shows the error state.
-> To test the form end to end, use `npx vercel dev` (needs the Vercel CLI and the env vars below).
+> `npm run dev` also serves `/api/contact`, reading the key from `.env.local`. Restart it after editing that file.
 
 ## Project structure
 
@@ -57,27 +56,36 @@ All copy lives in `src/lib/data.ts`.
   Trim `tags` to the ones that accurately describe the delivered project.
 - **Adding projects:** append to `PROJECTS`. Set `kind` honestly:
   `Client Project`, `Internal Product`, `Independent Build`, or `Technical Prototype`.
+- **Adding a full case study** (its own page at `/work/<slug>`), using `src/content/case-studies/opscore.ts` as the template:
+  1. Put screenshots in `public/<slug>/` (WebP is preferred for size; keep the PNG as `full` for the click-through).
+  2. Copy `opscore.ts` to `src/content/case-studies/<slug>.ts` and replace the content. `cover` is the homepage
+     image; `details` are the four short summaries on the homepage card; `caseStudy` is the full page.
+  3. Import it in `src/lib/data.ts` and add it to `PROJECTS`.
+  4. Add `https://<domain>/work/<slug>` to `public/sitemap.xml`.
+  `vercel.json` already routes every `/work/<slug>` address to the site.
 - **Philosophy section ("THE REQOIL STANDARD")** is currently **disabled**. The code is kept intact. To re-enable it:
   uncomment the import and `<Philosophy />` in `src/App.tsx`, then change Contact's label in
   `src/components/sections/Contact.tsx` back to `07 / START A CONVERSATION`.
 
 ## Contact form: activating email delivery
 
-The form posts to `/api/contact` (`api/contact.ts`), which sends email through [Resend](https://resend.com).
-**Until the variables below are set, the endpoint returns 503 and the form shows an error. It never
-pretends a message was delivered.**
+The form posts to `/api/contact` (`api/contact.ts`), which sends email through [Resend](https://resend.com) to
+`immanueldsouza2001@gmail.com`. **Until `RESEND_API_KEY` is set, the endpoint returns 503 and the form shows an
+error. It never pretends a message was delivered.**
 
-1. Create a Resend account, verify your sending domain, and create an API key.
-2. In **Vercel → Project → Settings → Environment Variables**, add:
+1. Sign up at Resend **with the receiving address** and create an API key.
+2. Local testing: paste the key into `.env.local` (git-ignored) and restart `npm run dev`.
+3. Live site: add it in **Vercel → Project → Settings → Environment Variables**, then redeploy.
 
-| Variable             | Example                                     | Required |
-| -------------------- | ------------------------------------------- | -------- |
-| `RESEND_API_KEY`     | `re_...`                                    | yes      |
-| `CONTACT_TO_EMAIL`   | `hello@reqoil.com` (comma-separate several) | yes      |
-| `CONTACT_FROM_EMAIL` | `REQOIL Website <enquiries@reqoil.com>`     | yes      |
-| `ALLOWED_ORIGIN`     | `https://reqoil.com`                        | optional |
+| Variable             | Default                                  | Required |
+| -------------------- | ---------------------------------------- | -------- |
+| `RESEND_API_KEY`     | none                                     | yes      |
+| `CONTACT_TO_EMAIL`   | `immanueldsouza2001@gmail.com`           | optional |
+| `CONTACT_FROM_EMAIL` | `REQOIL Website <onboarding@resend.dev>` | optional |
+| `ALLOWED_ORIGIN`     | none                                     | optional |
 
-3. Redeploy.
+The default sender is Resend's test address, which only delivers to the account owner's own email. To send to
+another inbox, verify your domain in Resend and set `CONTACT_FROM_EMAIL` to an address on it.
 
 Never prefix these with `VITE_`, because that would ship them to the browser. See `.env.example`.
 
