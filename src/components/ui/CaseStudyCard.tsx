@@ -25,14 +25,19 @@ export function CaseStudyCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-6 sm:p-8">
         <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
-          <span className="text-signal">{project.kind}</span> / {project.discipline}
+          {project.kind && (
+            <>
+              <span className="text-signal">{project.kind}</span> /{' '}
+            </>
+          )}
+          {project.discipline}
         </p>
         <h2 className="mt-4 text-3xl font-semibold">
           <a href={`/work/${project.caseStudy.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
             {project.title}
           </a>
         </h2>
-        <p className="mt-2 text-[0.95rem] text-muted">{project.client}</p>
+        <p className="mt-2 text-[0.95rem] text-muted">{project.client ?? project.industry}</p>
         <p className="mt-5 leading-relaxed text-silver/80">{project.description}</p>
         <TagList items={project.tags} className="mt-6" />
         <p aria-hidden="true" className="mt-auto flex items-center gap-2 pt-8 font-display font-medium text-signal">

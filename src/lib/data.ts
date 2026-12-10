@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { AI_RECEPTIONIST_PROJECT } from '../content/case-studies/ai-receptionist'
 import { CASEPILOT_PROJECT } from '../content/case-studies/casepilot'
+import { OILLER_PROJECT } from '../content/case-studies/oiller'
 import { OPSCORE_PROJECT } from '../content/case-studies/opscore'
 import type { Audience, BrandValue, Faq, NavItem, Principle, ProcessStage, Project, Service } from './types'
 
@@ -171,7 +172,7 @@ export const PROCESS: ProcessStage[] = [
  * on /work and its own page at /work/<slug>.
  * Never add numbers to results without evidence.
  */
-export const PROJECTS: Project[] = [AI_RECEPTIONIST_PROJECT, OPSCORE_PROJECT, CASEPILOT_PROJECT]
+export const PROJECTS: Project[] = [AI_RECEPTIONIST_PROJECT, OPSCORE_PROJECT, CASEPILOT_PROJECT, OILLER_PROJECT]
 
 export function findCaseStudy(slug: string) {
   return PROJECTS.find((p) => p.caseStudy.slug === slug)

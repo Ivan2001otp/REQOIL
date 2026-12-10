@@ -39,7 +39,8 @@ export function CaseStudyPage({ project }: { project: Project }) {
 
           <Reveal>
             <p className="mt-10 font-mono text-xs tracking-[0.18em] text-muted uppercase">
-              <span className="text-signal">Case study</span> / {project.kind} / {project.discipline}
+              <span className="text-signal">Case study</span> /{' '}
+              {[project.kind, project.discipline].filter(Boolean).join(' / ')}
             </p>
             <h1 id="case-title" className="mt-6 max-w-5xl text-[clamp(2.2rem,1.3rem+3.4vw,4.4rem)] leading-[1.05] font-semibold">
               <span className="text-signal">{project.title}.</span> {study.headline}
@@ -48,9 +49,14 @@ export function CaseStudyPage({ project }: { project: Project }) {
           </Reveal>
 
           <Reveal delay={100}>
-            <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+            <dl
+              className={cn(
+                'mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2',
+                study.meta.length === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-4',
+              )}
+            >
               {study.meta.map((m) => (
-                <div key={m.label} className="bg-surface p-6">
+                <div key={m.label} className="bg-surface p-6 sm:max-xl:last:odd:col-span-2">
                   <dt className="font-mono text-xs tracking-[0.18em] text-muted uppercase">{m.label}</dt>
                   <dd className="mt-3 leading-relaxed text-soft">{m.value}</dd>
                 </div>

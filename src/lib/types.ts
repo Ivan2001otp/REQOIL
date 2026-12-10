@@ -43,10 +43,13 @@ export interface CaseStudyItem {
 export interface Project {
   id: string
   title: string
-  kind: ProjectKind
+  /** Omit until confirmed — never guess. */
+  kind?: ProjectKind
   discipline: string
   /** Client name, or "Confidential Client". Never invent one. */
-  client: string
+  client?: string
+  /** Shown on the card when no client is given. */
+  industry?: string
   description: string
   tags: string[]
   /** Screenshot used on the card and page. Without one, the abstract voice visual is shown. */
