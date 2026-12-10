@@ -1,6 +1,6 @@
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
-import { BUDGETS, PROJECT_TYPES } from '../../lib/data'
+import { PROJECT_TYPES } from '../../lib/data'
 import { EMAIL_PATTERN, cn } from '../../lib/utils'
 import { Button } from './Button'
 
