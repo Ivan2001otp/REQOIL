@@ -4,8 +4,8 @@ export type SectionId = 'top' | 'about' | 'services' | 'process' | 'work' | 'aud
 
 export interface NavItem {
   label: string
-  /** Root-relative so links also work from /work/<slug> pages. */
-  href: `/#${SectionId}`
+  /** Root-relative so links also work from the /work pages. */
+  href: `/#${SectionId}` | '/work'
 }
 
 export interface Principle {
@@ -40,18 +40,6 @@ export interface CaseStudyItem {
   text: string
 }
 
-export interface CaseStudyField {
-  label: 'The Challenge' | 'The Solution' | 'Engineering & Technology' | 'Outcome'
-  /**
-   * Use `content: null` and no `items` when the verified detail has not been supplied yet —
-   * a visible placeholder is rendered instead.
-   */
-  content: string | null
-  /** Optional bullet list rendered after `content`. */
-  items?: CaseStudyItem[]
-  placeholder: string
-}
-
 export interface Project {
   id: string
   title: string
@@ -61,11 +49,10 @@ export interface Project {
   client: string
   description: string
   tags: string[]
-  details: CaseStudyField[]
-  /** Screenshot shown on the homepage card. Without one, the card shows the abstract voice visual. */
+  /** Screenshot used on the card and page. Without one, the abstract voice visual is shown. */
   cover?: CaseStudyImage
-  /** Full write-up. When present, the card links to /work/<caseStudy.slug>. */
-  caseStudy?: CaseStudy
+  /** The full write-up, shown at /work/<caseStudy.slug>. */
+  caseStudy: CaseStudy
 }
 
 /* ------------------------------------------------- Full case-study pages */
@@ -84,7 +71,8 @@ export interface CaseStudyImage {
 export type CaseStudyBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: CaseStudyItem[] }
-  | { type: 'table'; columns: string[]; rows: string[][] }
+  /** `mono` sets the value columns in the monospace font, for figures and formulas. */
+  | { type: 'table'; columns: string[]; rows: string[][]; mono?: boolean }
   | { type: 'callout'; text: string }
 
 export interface CaseStudyGroup {

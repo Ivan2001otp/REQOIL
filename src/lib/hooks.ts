@@ -69,3 +69,13 @@ export function useScrolled(offset = 12) {
 
   return scrolled
 }
+
+/** Sets the page title, description and canonical URL for pages other than the homepage. */
+export function usePageMeta(title: string, description: string, path: string) {
+  useEffect(() => {
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', new URL(path, canonical.getAttribute('href') ?? undefined).href)
+  }, [title, description, path])
+}

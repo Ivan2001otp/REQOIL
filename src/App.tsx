@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { CaseStudiesPage } from './components/case-study/CaseStudiesPage'
 import { CaseStudyPage } from './components/case-study/CaseStudyPage'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
@@ -17,23 +18,24 @@ import { Services } from './components/sections/Services'
 import { findCaseStudy } from './lib/data'
 
 /**
- * Minimal routing: "/" is the single-page site, "/work/<slug>" is a full case study.
- * Links between them are ordinary page loads, so no router library is needed.
- * (Vercel serves index.html for /work/* via vercel.json.)
+ * Minimal routing: "/" is the homepage, "/work" lists the case studies and "/work/<slug>" is one
+ * of them. Links between pages are ordinary page loads, so no router library is needed.
+ * (Vercel serves index.html for these paths via vercel.json.)
  */
-function currentCaseStudy() {
-  const match = /^\/work\/([\w-]+)\/?$/.exec(window.location.pathname)
-  return match ? findCaseStudy(match[1]) : undefined
+function currentPage() {
+  const match = /^\/work(?:\/([\w-]+))?\/?$/.exec(window.location.pathname)
+  if (!match) return <Home />
+  if (!match[1]) return <CaseStudiesPage />
+  const project = findCaseStudy(match[1])
+  return project ? <CaseStudyPage project={project} /> : <CaseStudiesPage />
 }
 
 export default function App() {
-  const caseStudy = currentCaseStudy()
-
   return (
     <>
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
-        {caseStudy ? <CaseStudyPage project={caseStudy} /> : <Home />}
+        {currentPage()}
       </main>
       <Footer />
     </>
@@ -41,7 +43,7 @@ export default function App() {
 }
 
 function Home() {
-  // Arriving from another page with a hash (e.g. "/#work"): the browser tries to scroll
+  // Arriving from another page with a hash (e.g. "/#faq"): the browser tries to scroll
   // before React has rendered the section, so scroll once it exists.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))

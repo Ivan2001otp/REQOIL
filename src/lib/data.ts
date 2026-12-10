@@ -13,6 +13,8 @@ import {
   Store,
   Workflow,
 } from 'lucide-react'
+import { AI_RECEPTIONIST_PROJECT } from '../content/case-studies/ai-receptionist'
+import { CASEPILOT_PROJECT } from '../content/case-studies/casepilot'
 import { OPSCORE_PROJECT } from '../content/case-studies/opscore'
 import type { Audience, BrandValue, Faq, NavItem, Principle, ProcessStage, Project, Service } from './types'
 
@@ -26,7 +28,7 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: '/#services' },
   { label: 'Process', href: '/#process' },
-  { label: 'Work', href: '/#work' },
+  { label: 'Case Studies', href: '/work' },
   { label: 'FAQs', href: '/#faq' },
   { label: 'About', href: '/#about' },
 ]
@@ -165,69 +167,14 @@ export const PROCESS: ProcessStage[] = [
 /**
  * PORTFOLIO
  * ---------
- * Add future entries to this array. Keep `kind` honest:
- * 'Client Project' | 'Internal Product' | 'Independent Build' | 'Technical Prototype'.
- *
- * For any detail not yet verified, leave `content: null` — the UI renders the
- * placeholder as a visibly marked "to be supplied" note instead of fake copy.
- * Never add numbers to "Outcome" without evidence.
+ * One file per project in src/content/case-studies/. Add it to this array and it gets a card
+ * on /work and its own page at /work/<slug>.
+ * Never add numbers to results without evidence.
  */
-export const PROJECTS: Project[] = [
-  {
-    id: 'ai-voice-agent',
-    title: 'AI Receptionist',
-    kind: 'Client Project',
-    discipline: 'AI Engineering',
-    client: 'Medical Clinic (Confidential)',
-    description:
-      'An AI-powered voice agent that answers patient calls, handles enquiries, and books appointments for a medical clinic—during peak hours and beyond business hours.',
-    // Keep only the labels that accurately reflect the delivered project.
-    tags: ['AI Voice Agent', 'Conversational AI', 'Voice Automation', 'Healthcare', 'Appointment Booking'],
-    details: [
-      {
-        label: 'The Challenge',
-        content:
-          'A medical clinic was struggling to keep up with patient calls during peak hours. With receptionists handling one call at a time, many patient queries went unanswered, contributing to a reported patient churn rate of 10–12%. After-hours calls were also missed, resulting in lost appointments and business opportunities.',
-        placeholder: 'Describe the business problem the client needed to solve, and why it mattered to their operation.',
-      },
-      {
-        label: 'The Solution',
-        content:
-          'Engineered an AI-powered voice agent to handle inbound and outbound calls, answer patient queries, and book appointments. It can manage multiple calls simultaneously, assist reception staff during peak hours, and handle patient enquiries beyond business hours—all through natural, human-like conversations.',
-        placeholder: 'Describe what the voice agent does — the conversations it handles and where it fits in the workflow.',
-      },
-      {
-        label: 'Engineering & Technology',
-        content: 'Built using:',
-        items: [
-          { name: 'LiveKit', text: 'Real-time voice infrastructure' },
-          { name: 'Vobiz AI', text: 'Voice calling' },
-          { name: 'Sarvam AI', text: 'Text-to-speech (TTS)' },
-          { name: 'Cartesia', text: 'Speech-to-text (STT)' },
-          { name: 'OpenAI', text: 'Large language model (LLM)' },
-        ],
-        placeholder: 'List the actual stack, architecture, integrations, and the key engineering decisions involved.',
-      },
-      {
-        label: 'Outcome',
-        content: null,
-        items: [
-          { text: 'Enabled simultaneous handling of multiple patient calls.' },
-          { text: 'Extended call coverage beyond regular business hours.' },
-          { text: "Reduced the receptionist's workload during peak hours." },
-          { text: 'Created an additional channel for patient enquiries and appointment bookings.' },
-          { text: 'Helped the clinic capture opportunities that might otherwise have been missed.' },
-        ],
-        placeholder: 'Add verified results or practical improvements only. Leave out any figure that cannot be evidenced.',
-      },
-    ],
-  },  // Full case studies live in src/content/case-studies/ — one file per project.
-  OPSCORE_PROJECT,
-]
+export const PROJECTS: Project[] = [AI_RECEPTIONIST_PROJECT, OPSCORE_PROJECT, CASEPILOT_PROJECT]
 
-/** Projects that have a full case-study page at /work/<slug>. */
 export function findCaseStudy(slug: string) {
-  return PROJECTS.find((p) => p.caseStudy?.slug === slug)
+  return PROJECTS.find((p) => p.caseStudy.slug === slug)
 }
 
 /* ------------------------------------------------------------- Audience */

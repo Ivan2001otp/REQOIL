@@ -1,29 +1,20 @@
 import { ArrowLeft } from 'lucide-react'
-import { useEffect } from 'react'
 import { WHATSAPP_URL } from '../../lib/data'
+import { usePageMeta } from '../../lib/hooks'
 import type { Project } from '../../lib/types'
 import { cn } from '../../lib/utils'
 import { Container } from '../layout/SectionWrapper'
 import { ButtonLink } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 import { TagList } from '../ui/Tag'
+import { VoiceWave } from '../visuals/VoiceWave'
 import { CaseStudyBlocks } from './CaseStudyBlocks'
 import { Screenshot } from './Screenshot'
 
 const SCREENS_ID = 'screens'
 
-/** Sets the page title, description and canonical URL while a case study is shown. */
-function usePageMeta(title: string, description: string, path: string) {
-  useEffect(() => {
-    document.title = title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-    const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.setAttribute('href', new URL(path, canonical.getAttribute('href') ?? undefined).href)
-  }, [title, description, path])
-}
-
 export function CaseStudyPage({ project }: { project: Project }) {
-  const study = project.caseStudy!
+  const study = project.caseStudy
   usePageMeta(`${project.title}: ${study.headline} | REQOIL`, project.description, `/work/${study.slug}`)
 
   const toc = [
@@ -39,11 +30,11 @@ export function CaseStudyPage({ project }: { project: Project }) {
         <div aria-hidden="true" className="grid-backdrop pointer-events-none absolute inset-0" />
         <Container className="relative">
           <a
-            href="/#work"
+            href="/work"
             className="inline-flex items-center gap-2 text-[0.95rem] text-silver/75 transition-colors duration-200 hover:text-signal"
           >
             <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            Back to all work
+            Back to all case studies
           </a>
 
           <Reveal>
@@ -70,13 +61,19 @@ export function CaseStudyPage({ project }: { project: Project }) {
         </Container>
       </header>
 
-      {project.cover && (
-        <Container>
-          <Reveal>
+      <Container>
+        <Reveal>
+          {project.cover ? (
             <Screenshot image={project.cover} eager />
-          </Reveal>
-        </Container>
-      )}
+          ) : (
+            <div className="rounded-2xl border border-line bg-ink/40 p-6 sm:p-10">
+              <div className="mx-auto max-w-2xl">
+                <VoiceWave />
+              </div>
+            </div>
+          )}
+        </Reveal>
+      </Container>
 
       {/* Body */}
       <Container className="grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
@@ -152,7 +149,7 @@ export function CaseStudyPage({ project }: { project: Project }) {
                 <h2 id="screens-title" className="mt-4 text-3xl font-semibold md:text-[2.6rem] md:leading-tight">
                   Inside the software
                 </h2>
-                <p className="mt-4 text-silver/70">Select a screen to view it at full size.</p>
+                <p className="mt-4 text-silver/70">Select a screen to enlarge it.</p>
               </Reveal>
               <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
                 {gallery.map((img, i) => (

@@ -41,8 +41,8 @@ export function Hero() {
                 Discuss a Project
                 <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
               </ButtonLink>
-              <ButtonLink href="#work" variant="secondary">
-                Explore Our Work
+              <ButtonLink href="/work" variant="secondary">
+                View All Case Studies
               </ButtonLink>
             </div>
             <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-muted uppercase sm:text-xs">

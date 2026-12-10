@@ -1,8 +1,8 @@
-import { PROJECTS } from '../../lib/data'
 import { SectionHeader, SectionWrapper } from '../layout/SectionWrapper'
-import { ProjectCard } from '../ui/ProjectCard'
+import { ButtonLink } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 
+/** Homepage teaser. The case studies themselves are listed on /work. */
 export function SelectedWork() {
   return (
     <SectionWrapper id="work" labelledBy="work-title">
@@ -13,14 +13,11 @@ export function SelectedWork() {
         intro="Practical solutions to the real world problems of our clients."
       />
 
-      {/* Add entries to PROJECTS in lib/data.ts — each renders as its own case study. */}
-      <div className="mt-16 space-y-10 md:mt-20">
-        {PROJECTS.map((project) => (
-          <Reveal key={project.id}>
-            <ProjectCard project={project} />
-          </Reveal>
-        ))}
-      </div>
+      <Reveal className="mt-10">
+        <ButtonLink href="/work" arrow>
+          View All Case Studies
+        </ButtonLink>
+      </Reveal>
     </SectionWrapper>
   )
 }

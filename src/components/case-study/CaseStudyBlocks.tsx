@@ -69,7 +69,7 @@ export function CaseStudyBlocks({ blocks, compact = false }: { blocks: CaseStudy
                               {cell}
                             </th>
                           ) : (
-                            <td key={ci} className="px-5 py-4 align-top font-mono text-[0.9rem] text-silver/85">
+                            <td key={ci} className={cn('px-5 py-4 align-top text-[0.9rem] text-silver/85', block.mono && 'font-mono')}>
                               {cell}
                             </td>
                           ),

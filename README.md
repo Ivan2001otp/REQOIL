@@ -42,27 +42,30 @@ src/
     layout/               Navbar, Footer, SectionWrapper (Container, SectionHeader)
     sections/             Hero, About, Services, Process, SelectedWork, Audience, Philosophy, Contact
     ui/                   Button, SectionLabel, Tag, Reveal, Wordmark, ServiceCard, ProcessStep,
-                          ProjectCard, ValueCard, ContactForm
-    visuals/              SystemDiagram (hero), VoiceWave (case study): inline SVG
+                          CaseStudyCard, ValueCard, ContactForm
+    visuals/              SystemDiagram (hero), VoiceWave (case studies): inline SVG
 public/                   favicon, apple-touch-icon, robots.txt, sitemap.xml
 ```
 
 ## Editing content
 
-All copy lives in `src/lib/data.ts`.
+Site copy lives in `src/lib/data.ts`; each case study has its own file in `src/content/case-studies/`.
 
-- **Case study (AI Voice Agent):** fill in `details[].content` for Challenge / Solution / Engineering / Outcome.
-  While a value is `null`, a clearly marked placeholder is shown. Only add verified outcomes, never invented figures.
-  Trim `tags` to the ones that accurately describe the delivered project.
-- **Adding projects:** append to `PROJECTS`. Set `kind` honestly:
-  `Client Project`, `Internal Product`, `Independent Build`, or `Technical Prototype`.
-- **Adding a full case study** (its own page at `/work/<slug>`), using `src/content/case-studies/opscore.ts` as the template:
-  1. Put screenshots in `public/<slug>/` (WebP is preferred for size; keep the PNG as `full` for the click-through).
-  2. Copy `opscore.ts` to `src/content/case-studies/<slug>.ts` and replace the content. `cover` is the homepage
-     image; `details` are the four short summaries on the homepage card; `caseStudy` is the full page.
-  3. Import it in `src/lib/data.ts` and add it to `PROJECTS`.
-  4. Add `https://<domain>/work/<slug>` to `public/sitemap.xml`.
-  `vercel.json` already routes every `/work/<slug>` address to the site.
+`/work` shows one card per case study, and each card opens `/work/<slug>`. The homepage only links to `/work`.
+
+**Adding a case study:**
+
+1. Put screenshots in `public/<slug>/`, if there are any (WebP is preferred for size; keep the PNG as `full`
+   for the enlarged pop-up).
+2. Copy `opscore.ts` (with screenshots) or `ai-receptionist.ts` (without) to
+   `src/content/case-studies/<slug>.ts` and replace the content. `title`, `client`, `description`, `tags` and
+   `cover` make up the card; `caseStudy` is the full page.
+3. Import it in `src/lib/data.ts` and add it to `PROJECTS`.
+4. Add `https://<domain>/work/<slug>` to `public/sitemap.xml`.
+
+Set `kind` honestly (`Client Project`, `Internal Product`, `Independent Build`, or `Technical Prototype`) and only
+include verified outcomes. `vercel.json` already routes every `/work/<slug>` address to the site.
+
 - **Philosophy section ("THE REQOIL STANDARD")** is currently **disabled**. The code is kept intact. To re-enable it:
   uncomment the import and `<Philosophy />` in `src/App.tsx`, then change Contact's label in
   `src/components/sections/Contact.tsx` back to `07 / START A CONVERSATION`.
@@ -111,4 +114,3 @@ Or from the CLI: `npx vercel` (preview) / `npx vercel --prod`.
 - Replace `https://reqoil.com` with the real domain in `index.html` (canonical + Open Graph), `public/robots.txt`,
   and `public/sitemap.xml`.
 - Add `public/og-image.png` (1200×630) for social sharing previews.
-- Fill in the AI Voice Agent case-study details in `src/lib/data.ts`.

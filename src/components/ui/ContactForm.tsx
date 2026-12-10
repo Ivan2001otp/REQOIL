@@ -132,9 +132,9 @@ export function ContactForm() {
           <textarea id="message" name="message" rows={6} value={values.message} onChange={onChange} {...aria('message', errors)} className="form-field resize-y" placeholder="What are you trying to build, improve, or automate? Who will use it?" />
         </Field>
 
-        <Field id="budget" label="Estimated Budget" error={errors.budget}>
+        {/* <Field id="budget" label="Estimated Budget" error={errors.budget}>
           <Select id="budget" value={values.budget} onChange={onChange} options={BUDGETS} placeholder="Select a range" errors={errors} />
-        </Field>
+        </Field> */}
 
         {/* Honeypot: off-screen, not focusable, ignored by assistive tech */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

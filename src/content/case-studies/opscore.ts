@@ -76,57 +76,6 @@ export const OPSCORE_PROJECT: Project = {
     "Full-stack Engineering",
   ],
   cover: DASHBOARD,
-  details: [
-    {
-      label: "The Challenge",
-      content:
-        "The client runs fixed-scope projects with milestone billing (40 / 30 / 20 / 10) and a delay-credit guarantee. Running it by hand was getting risky: spreadsheets couldn’t enforce the rules, money was hard to reconcile, and there was no clear financial picture per project.",
-      placeholder: "",
-    },
-    {
-      label: "The Solution",
-      content:
-        "A secure internal web application strictly modelled on the owner’s business rules: client and project records, milestone schedules that must total exactly 100%, payment tracking, a delay-credit engine and a credit ledger that can’t be overwritten.",
-      placeholder: "",
-    },
-    {
-      label: "Engineering & Technology",
-      content: null,
-      items: [
-        {
-          name: "Financial accuracy",
-          text: "exact decimal types for all money; no floating-point arithmetic",
-        },
-        {
-          name: "Ledger-style design",
-          text: "payments and credits kept as permanent records",
-        },
-        {
-          name: "Clear domain separation",
-          text: "owed, paid, earned and used are never merged",
-        },
-        {
-          name: "Built to grow",
-          text: "ready for invoicing, reporting and team allocation",
-        },
-      ],
-      placeholder: "",
-    },
-    {
-      label: "Outcome",
-      content: null,
-      items: [
-        {
-          text: "Contract terms are enforced: schedules always total 100%, credits never exceed the cap.",
-        },
-        { text: "Delay credits are fair and documented." },
-        { text: "Money reconciles straight from the transaction history." },
-        { text: "Instant financial clarity for every project." },
-        { text: "A complete audit trail." },
-      ],
-      placeholder: "",
-    },
-  ],
   caseStudy: {
     slug: "opscore",
     headline:
@@ -343,6 +292,7 @@ export const OPSCORE_PROJECT: Project = {
               {
                 type: "table",
                 columns: ["Figure", "How it’s calculated"],
+                mono: true,
                 rows: [
                   [
                     "Net project fee",
